@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Client Requirements Analysis Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333333;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 750px;
+            background-color: #ffffff;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+        h1 {
+            color: #1f2937;
+            font-size: 22px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #374151;
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f9fafb;
+            color: #4b5563;
+            font-weight: bold;
+        }
+        .id-col {
+            width: 70px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #4b5563;
+        }
+        .meta-text {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Requirements Analysis Report</h1>
+        <p style="font-size: 14px; color: #4b5563; margin-bottom: 25px;">
+            This report represents the structured breakdown of raw client requirements, generated using Google Gemini AI.
+        </p>
+
+        <h2>1. Functional Requirements</h2>
+        <table>
+            <tr>
+                <th class="id-col">ID</th>
+                <th>Requirement</th>
+                <th>Description</th>
+            </tr>
+            
+            <tr>
+                <td class="id-col">FR-01</td>
+                <td><strong>Room Rate Override Capability</strong></td>
+                <td>The system must allow 'HotelManager' or 'Admin' roles to override room rates for specific date ranges. This action requires specifying a Hotel ID, Room Type ID, Start Date, End Date, and the new Override Rate. An optional reason/notes field should be supported to document the change.</td>
+            </tr>
+            
+            <tr>
+                <td class="id-col">FR-02</td>
+                <td><strong>Robust User Permission System</strong></td>
+                <td>Implement a 'PermissionService' to check if a user possesses a specific permission key (e.g., 'rate.override', 'booking.cancel', 'packages.edit') before allowing an API action. Permissions should be mappable to user roles and also support custom individual overrides for specific user IDs.</td>
+            </tr>
+            
+            <tr>
+                <td class="id-col">FR-03</td>
+                <td><strong>Customer Booking Cancellation with Refund Logic</strong></td>
+                <td>Customers must be able to cancel their bookings through an interactive UI. The system must apply a tiered refund policy: 100% refund for cancellations more than 48 hours before the start date, 50% refund for cancellations between 24 and 48 hours, and 0% refund for cancellations under 24 hours. Upon cancellation, the system must automatically send a confirmation email to the user.</td>
+            </tr>
+            
+        </table>
+
+        <h2>2. Non-Functional Requirements</h2>
+        <table>
+            <tr>
+                <th class="id-col">ID</th>
+                <th>Category</th>
+                <th>Description</th>
+            </tr>
+            
+            <tr>
+                <td class="id-col">NFR-01</td>
+                <td><strong>Performance</strong></td>
+                <td>The rate calculation lookup, invoked frequently during customer room searches, must be extremely fast, with response times consistently under 150ms.</td>
+            </tr>
+            
+            <tr>
+                <td class="id-col">NFR-02</td>
+                <td><strong>Usability</strong></td>
+                <td>The UI dashboard for booking data should refresh in near real-time without requiring full page reloads, providing a dynamic and responsive user experience.</td>
+            </tr>
+            
+        </table>
+
+        <h2>3. Risks & Mitigations</h2>
+        <table>
+            <tr>
+                <th class="id-col">ID</th>
+                <th>Risk Description</th>
+                <th>Mitigation Strategy</th>
+            </tr>
+            
+        </table>
+
+        <h2>4. Assumptions</h2>
+        <table>
+            <tr>
+                <th class="id-col">ID</th>
+                <th>Assumption Made</th>
+            </tr>
+            
+        </table>
+
+        <h2>5. Questions to Client</h2>
+        <table>
+            <tr>
+                <th class="id-col">ID</th>
+                <th>Question for Client</th>
+                <th>Reason / Context</th>
+            </tr>
+            
+            <tr>
+                <td class="id-col">QST-01</td>
+                <td><strong>How should refunds be handled for bookings that were paid using loyalty points instead of cash, given the defined refund percentages?</strong></td>
+                <td>The current refund logic only specifies percentages based on cancellation timing but does not address different payment methods like loyalty points, which may require a different refund mechanism or credit.</td>
+            </tr>
+            
+            <tr>
+                <td class="id-col">QST-02</td>
+                <td><strong>Does the system need to log rate change history for auditing purposes, specifically for the room rate override functionality?</strong></td>
+                <td>Logging a history of rate changes, including who made the change, when, and the old/new values, is a common requirement for auditing and compliance, especially for critical financial data like room rates.</td>
+            </tr>
+            
+        </table>
+
+        <div class="meta-text">
+            Generated by AI Requirements Agent. Confirms with TravelVentures design system.
+        </div>
+    </div>
+</body>
+</html>

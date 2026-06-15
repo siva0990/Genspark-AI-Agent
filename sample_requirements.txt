@@ -1,0 +1,27 @@
+Subject: Requirements for Tours & Hotel Booking Platform Updates
+From: Client Product Team <product@travelventures-client.com>
+
+Hello Team,
+
+We need to implement some critical updates to our internal Tours Management and Hotel Booking system. Here is the brief of what we need:
+
+1. Room Rate Overrides:
+Our hotel managers need the ability to override room rates for specific date ranges (e.g., during holidays or high-demand seasons). The system should allow them to specify a Hotel ID, Room Type ID, Start Date, End Date, and the new Override Rate. We also need to support an optional reason/notes field for why the rate was changed. Only users with the role of 'HotelManager' or 'Admin' should be allowed to perform this action.
+
+2. User Permission System:
+Currently, our permission handling is too simple. We need a robust 'PermissionService' that checks if a user has a specific permission key (e.g., 'rate.override', 'booking.cancel', 'packages.edit') before allowing an API action to proceed. The permissions should be mapped to user roles, but we also want the ability to assign custom individual overrides to specific user IDs.
+
+3. Booking Cancellation:
+Customers should be able to cancel their bookings through the interactive UI. If a booking is cancelled more than 48 hours before the start date, we should issue a 100% refund. If cancelled between 24 and 48 hours, it should refund 50%. Any cancellations under 24 hours will receive 0% refund. The system should automatically send a cancellation confirmation email to the user.
+
+4. Performance & Scalability:
+The rate calculation lookup should be extremely fast since it is called every time a customer searches for a room. We need rate lookup response times to be under 150ms. The UI dashboard should refresh booking data in near real-time without requiring full page reloads.
+
+5. Concerns & Questions:
+We are unsure about how to handle refunds for bookings that were paid using loyalty points instead of cash. Also, does the system need to log rate change history for auditing purposes?
+
+Please analyze these requirements and prepare a formal breakdown.
+
+Best regards,
+Sarah Jenkins
+Product Manager, TravelVentures

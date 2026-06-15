@@ -1,0 +1,45 @@
+{
+  "functional_requirements": [
+    {
+      "id": "FR-01",
+      "title": "Room Rate Override Capability",
+      "description": "The system must allow 'HotelManager' or 'Admin' roles to override room rates for specific date ranges. This action requires specifying a Hotel ID, Room Type ID, Start Date, End Date, and the new Override Rate. An optional reason/notes field should be supported to document the change."
+    },
+    {
+      "id": "FR-02",
+      "title": "Robust User Permission System",
+      "description": "Implement a 'PermissionService' to check if a user possesses a specific permission key (e.g., 'rate.override', 'booking.cancel', 'packages.edit') before allowing an API action. Permissions should be mappable to user roles and also support custom individual overrides for specific user IDs."
+    },
+    {
+      "id": "FR-03",
+      "title": "Customer Booking Cancellation with Refund Logic",
+      "description": "Customers must be able to cancel their bookings through an interactive UI. The system must apply a tiered refund policy: 100% refund for cancellations more than 48 hours before the start date, 50% refund for cancellations between 24 and 48 hours, and 0% refund for cancellations under 24 hours. Upon cancellation, the system must automatically send a confirmation email to the user."
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "id": "NFR-01",
+      "category": "Performance",
+      "description": "The rate calculation lookup, invoked frequently during customer room searches, must be extremely fast, with response times consistently under 150ms."
+    },
+    {
+      "id": "NFR-02",
+      "category": "Usability",
+      "description": "The UI dashboard for booking data should refresh in near real-time without requiring full page reloads, providing a dynamic and responsive user experience."
+    }
+  ],
+  "risks": [],
+  "assumptions": [],
+  "questions_to_client": [
+    {
+      "id": "QST-01",
+      "question": "How should refunds be handled for bookings that were paid using loyalty points instead of cash, given the defined refund percentages?",
+      "context": "The current refund logic only specifies percentages based on cancellation timing but does not address different payment methods like loyalty points, which may require a different refund mechanism or credit."
+    },
+    {
+      "id": "QST-02",
+      "question": "Does the system need to log rate change history for auditing purposes, specifically for the room rate override functionality?",
+      "context": "Logging a history of rate changes, including who made the change, when, and the old/new values, is a common requirement for auditing and compliance, especially for critical financial data like room rates."
+    }
+  ]
+}
